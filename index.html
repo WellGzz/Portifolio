@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wellington | Software Engineer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --bg-base: #050505;
+            --bg-card: rgba(15, 15, 15, 0.6);
+            --accent: #00f2fe;
+            --accent-glow: rgba(0, 242, 254, 0.4);
+            --text-high: #f8fafc;
+            --text-low: #94a3b8;
+            --border: rgba(255, 255, 255, 0.06);
+            --blur: blur(16px);
+            /* Cor oficial do WhatsApp */
+            --whatsapp: #25D366; 
+        }
+
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-high);
+            line-height: 1.6;
+            overflow-x: hidden;
+            padding-bottom: 100px; /* Espaço para o botão flutuante no mobile */
+        }
+
+        /* Lanterna que segue o mouse */
+        .cursor-glow {
+            position: fixed;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: -1;
+            transform: translate(-50%, -50%);
+            transition: opacity 0.3s;
+            opacity: 0.15;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed; top: 0; width: 100%;
+            padding: 1.25rem 0;
+            backdrop-filter: var(--blur);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+        }
+
+        .nav-content {
+            max-width: 1100px; margin: 0 auto; padding: 0 2rem;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+
+        .brand { font-size: 1.25rem; font-weight: 800; }
+        .brand span { color: var(--accent); }
+
+        .status {
+            font-family: 'Fira Code', monospace; font-size: 0.7rem;
+            border: 1px solid var(--accent);
+            padding: 6px 14px; border-radius: 100px;
+            display: flex; align-items: center; gap: 8px;
+        }
+
+        .status::before {
+            content: ""; width: 8px; height: 8px; background: var(--accent);
+            border-radius: 50%; display: inline-block;
+            box-shadow: 0 0 10px var(--accent);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+        /* --- HERO --- */
+        .hero {
+            height: 100vh; display: flex; flex-direction: column;
+            justify-content: center; align-items: flex-start;
+            max-width: 1100px; margin: 0 auto; padding: 0 2rem;
+        }
+
+        .hero span.label {
+            font-family: 'Fira Code', monospace; color: var(--accent);
+            margin-bottom: 1rem; display: block;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 5rem); font-weight: 800;
+            letter-spacing: -2px; line-height: 1.1; margin-bottom: 1.5rem;
+        }
+
+        .hero h1 .gradient-text {
+            background: linear-gradient(to right, #fff, var(--accent));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+
+        .hero-desc {
+            max-width: 550px; color: var(--text-low); font-size: 1.1rem; margin-bottom: 2.5rem;
+        }
+
+        /* --- CARDS & GRID --- */
+        .section-title { margin-bottom: 3rem; }
+        .section-title h2 { font-size: 2rem; font-weight: 800; }
+
+        .grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px; margin-bottom: 8rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 2.5rem; border-radius: 20px;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative; overflow: hidden;
+        }
+
+        .card:hover {
+            border-color: rgba(0, 242, 254, 0.3);
+            transform: translateY(-8px);
+            background: rgba(20, 20, 20, 0.8);
+        }
+
+        .card i { color: var(--accent); margin-bottom: 1.5rem; }
+        .card h3 { font-size: 1.4rem; margin-bottom: 1rem; }
+        .card p { color: var(--text-low); font-size: 0.95rem; }
+
+        .tech-tags {
+            margin-top: 1.5rem; display: flex; gap: 8px; flex-wrap: wrap;
+        }
+
+        .tech-pill {
+            padding: 4px 10px; background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border); border-radius: 4px;
+            font-family: 'Fira Code', monospace; font-size: 0.7rem; color: var(--text-low);
+        }
+
+        /* --- CTA BUTTONS --- */
+        .btn-primary {
+            display: inline-flex; align-items: center; gap: 10px;
+            padding: 1rem 2rem; background: var(--text-high); color: var(--bg-base);
+            border-radius: 12px; font-weight: 700; text-decoration: none;
+            transition: 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 242, 254, 0.2);
+        }
+
+        /* --- BOTÃO FLUTUANTE WHATSAPP --- */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            width: 60px;
+            height: 60px;
+            background-color: var(--whatsapp);
+            color: #fff;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            z-index: 1001;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            animation: bounceIn 1s;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1) translateY(-5px);
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.5);
+        }
+
+        /* Animação de entrada do botão */
+        @keyframes bounceIn {
+            0% { opacity: 0; transform: scale(0.5); }
+            60% { opacity: 1; transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        footer {
+            padding: 4rem 2rem; text-align: center; border-top: 1px solid var(--border);
+        }
+
+        @media (max-width: 768px) {
+            .hero { align-items: center; text-align: center; }
+            .whatsapp-float {
+                bottom: 20px;
+                right: 20px;
+                width: 50px;
+                height: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cursor-glow" id="glow"></div>
+
+    <a href="https://wa.me/5519995384802?text=Olá%20Wellington!%20Vi%20seu%20portfólio%20e%20gostaria%20de%20conversar." 
+       class="whatsapp-float" 
+       target="_blank" 
+       title="Falar no WhatsApp">
+        <i data-lucide="message-circle" size="30"></i>
+    </a>
+
+    <nav>
+        <div class="nav-content">
+            <div class="brand">WELLINGTON<span>.</span></div>
+            <div class="status">Disponível para Projetos</div>
+        </div>
+    </nav>
+
+    <main style="max-width: 1100px; margin: 0 auto; padding: 0 2rem;">
+        
+        <section class="hero">
+            <span class="label">// Olá, eu sou o Wellington</span>
+            <h1>Construindo o futuro com <span class="gradient-text">código criativo.</span></h1>
+            <p class="hero-desc">
+                Desenvolvedor Full Stack especializado em experiências digitais de alta performance e interfaces que conectam pessoas a produtos.
+            </p>
+            <a href="https://wa.me/5519995384802?text=Olá%20Wellington!%20Vi%20seu%20portfólio%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto." 
+               class="btn-primary" 
+               target="_blank">
+                Vamos conversar <i data-lucide="arrow-right" size="18"></i>
+            </a>
+        </section>
+
+        <section id="skills">
+            <div class="section-title">
+                <span class="label">01. Expertise</span>
+                <h2 style="display: flex; align-items: center; gap: 15px;">
+                    <i data-lucide="code-2"></i> Core Tech Stack
+                </h2>
+            </div>
+
+            <div class="grid">
+                <div class="card">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                        <i data-lucide="scroll" size="32"></i>
+                        <span class="tech-pill">Advanced</span>
+                    </div>
+                    <h3>JavaScript Dinâmico</h3>
+                    <p>Especialista em manipulação de DOM, consumo de APIs assíncronas e lógica de programação para criar aplicações web fluidas e reativas.</p>
+                    <div class="tech-tags">
+                        <span class="tech-pill">ES6+</span>
+                        <span class="tech-pill">Fetch API</span>
+                        <span class="tech-pill">Clean Code</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                        <i data-lucide="palette" size="32"></i>
+                        <span class="tech-pill">Creative</span>
+                    </div>
+                    <h3>Arquitetura CSS</h3>
+                    <p>Domínio técnico de layouts complexos com Flexbox e Grid, além de animações de alta performance focadas na experiência do usuário.</p>
+                    <div class="tech-tags">
+                        <span class="tech-pill">Flexbox / Grid</span>
+                        <span class="tech-pill">Animations</span>
+                        <span class="tech-pill">Responsive Design</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                        <i data-lucide="search" size="32"></i>
+                        <span class="tech-pill">Strategic</span>
+                    </div>
+                    <h3>HTML5 Semântico & SEO</h3>
+                    <p>Desenvolvimento focado em acessibilidade e estrutura semântica rigorosa, garantindo o melhor ranqueamento possível em motores de busca.</p>
+                    <div class="tech-tags">
+                        <span class="tech-pill">Accessibility</span>
+                        <span class="tech-pill">Semantics</span>
+                        <span class="tech-pill">Core Web Vitals</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p style="color: var(--text-low); font-size: 0.9rem;">&copy; 2026 Wellington. Design & Code.</p>
+    </footer>
+
+    <script>
+        // Inicializa os ícones
+        lucide.createIcons();
+
+        // Efeito do Mouse (Spotlight)
+        const glow = document.getElementById('glow');
+        window.addEventListener('mousemove', (e) => {
+            glow.style.left = e.clientX + 'px';
+            glow.style.top = e.clientY + 'px';
+        });
+    </script>
+</body>
+</html>

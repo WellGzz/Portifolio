@@ -1,0 +1,12 @@
+.icon {
+    font-size: 38px;
+    color: white;
+    cursor: pointer;
+    transition: 0.25s;
+    justify-content: center;
+    align-items: center;
+}
+
+.icon:hover {
+    transform: translate(-15px) scale(1.7)
+}
